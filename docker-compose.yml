@@ -12,14 +12,18 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: lafiga-api_db_1
     ports:
-      - "5432:5432"
+      # Só no próprio Mac (11/10): o banco local é uma cópia do de produção; a API fala com ele pela rede do Docker.
+      # 55432 porque o 127.0.0.1:5432 é do Postgres instalado no Mac (do Mac: psql -h 127.0.0.1 -p 55432).
+      - "127.0.0.1:55432:5432"
 
   redis:
     image: redis:7
     container_name: lafiga_redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      # Só no próprio Mac (11/10): o Redis não tem senha; a API fala com ele pela rede do Docker.
+      # 56379 porque o 127.0.0.1:6379 é do Redis instalado no Mac.
+      - "127.0.0.1:56379:6379"
 
   api:
     build:
